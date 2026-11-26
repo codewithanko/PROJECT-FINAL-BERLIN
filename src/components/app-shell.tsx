@@ -16,6 +16,7 @@ import {
   DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Badge } from "@/components/ui/badge";
+import { SidebarSnow } from "@/components/ui/christmas";
 
 const mainItems = [
   { label: "Dashboard", icon: LayoutGrid, to: "/dashboard" },
@@ -120,7 +121,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           action: () => navigate({ to: "/dashboard" })
         });
       }
-      if (overdueCount > 0) {
+      if ((overdueCount ??0) > 0) {
         alerts.push({
           id: "overdue-1",
           title: "Outstanding Student Fees",
@@ -185,6 +186,9 @@ export function AppShell({ children }: { children: ReactNode }) {
         collapsed ? "w-20" : "w-64",
         "border-r border-white/5"
       )}>
+        {/* 🎄 Christmas: gentle snow, only inside the side nav */}
+        <SidebarSnow />
+
         {/* Header with Logo */}
         <div className="flex items-center gap-3 px-4 h-20 border-b border-white/5">
           <div className={cn(

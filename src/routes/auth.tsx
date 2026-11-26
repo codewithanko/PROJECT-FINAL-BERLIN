@@ -7,6 +7,15 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 import { usernameToEmail } from "@/lib/username";
+import {
+  ChristmasOverlay,
+  ChristmasTrees,
+  ChristmasStars,
+  HollyCorner,
+  SantaSleigh,
+  WithSantaCap,
+  festiveButtonClasses,
+} from "@/components/ui/christmas";
 
 export const Route = createFileRoute("/auth")({
   ssr: false,
@@ -76,6 +85,8 @@ function AuthPage() {
 
   return (
     <div className="min-h-screen grid lg:grid-cols-2 bg-white dark:bg-slate-950 relative overflow-hidden">
+      {/* 🎄 Christmas: snow + twinkling lights */}
+      <ChristmasOverlay />
       
       {/* System-themed background with floating icons */}
       <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
@@ -116,6 +127,9 @@ function AuthPage() {
             </div>
           ))}
         </div>
+
+        {/* 🎄 Christmas: Santa sleigh drifting behind the text */}
+        <SantaSleigh />
 
         {/* ✅ MOVED: Stat cards now at the bottom, above the footer */}
         <div className="absolute bottom-32 right-10 space-y-3 z-10">
@@ -200,6 +214,9 @@ function AuthPage() {
 
       {/* ── Right Panel (Login Form) ── */}
       <div className="flex items-center justify-center p-6 sm:p-12 relative z-10">
+        {/* 🎄 Christmas: twinkling stars + trees */}
+        <ChristmasStars />
+        <ChristmasTrees />
         <div className="w-full max-w-md animate-in fade-in slide-in-from-bottom-4 duration-700">
           
           {/* Mobile Logo */}
@@ -220,7 +237,7 @@ function AuthPage() {
               Secure Portal
             </div>
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground animate-in fade-in slide-in-from-top-2 duration-500">
-              <span className="inline-block animate-bounce-slow">{greeting}</span>.
+              <span className="inline-block animate-bounce-slow"><WithSantaCap size="lg">{greeting}</WithSantaCap></span>.
             </h2>
             <p className="text-muted-foreground text-lg max-w-xs mx-auto leading-relaxed">
               Ready to manage Sandstone School today? Sign in with your assigned credentials.
@@ -228,7 +245,7 @@ function AuthPage() {
           </div>
 
           {/* Premium frosted-glass form card */}
-          <div className="rounded-3xl border border-blue-100 dark:border-blue-900/50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-2xl shadow-2xl shadow-blue-900/5 dark:shadow-black/20 p-8 space-y-6 transition-all duration-300 hover:shadow-blue-900/10 dark:hover:shadow-black/30">
+          <div className="relative rounded-3xl border border-blue-100 dark:border-blue-900/50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-2xl shadow-2xl shadow-blue-900/5 dark:shadow-black/20 p-8 space-y-6 transition-all duration-300 hover:shadow-blue-900/10 dark:hover:shadow-black/30">
             <form onSubmit={handleSubmit} className="space-y-5">
               <div className="space-y-2">
                 <Label htmlFor="username" className="text-sm font-medium ml-1">Username</Label>
@@ -273,7 +290,7 @@ function AuthPage() {
 
               <Button
                 type="submit"
-                className="w-full h-12 rounded-xl bg-gradient-to-r from-blue-700 to-blue-600 hover:from-blue-800 hover:to-blue-700 text-white font-semibold tracking-wide shadow-md shadow-blue-900/10 hover:shadow-blue-900/20 active:scale-[0.98] transition-all duration-200 mt-2 text-base"
+                className={`w-full h-12 rounded-xl bg-gradient-to-r ${festiveButtonClasses()} text-white font-semibold tracking-wide shadow-md shadow-blue-900/10 hover:shadow-blue-900/20 active:scale-[0.98] transition-all duration-200 mt-2 text-base`}
                 disabled={loading}
               >
                 {loading ? <Loader2 className="h-5 w-5 animate-spin mr-2" /> : null}
@@ -286,6 +303,9 @@ function AuthPage() {
                 Secured and optimized by <span className="font-semibold text-slate-700 dark:text-slate-300">@kk Dev Tech Solutions</span>
               </p>
             </div>
+
+            {/* 🎄 Christmas: small holly + ribbon on the top-right corner */}
+            <HollyCorner />
           </div>
         </div>
       </div>
